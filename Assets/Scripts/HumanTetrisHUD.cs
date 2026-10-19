@@ -6,9 +6,10 @@ public class HumanTetrisHUD : MonoBehaviour
 {
     private Image fade;
     private TextMeshProUGUI word;
+    private TextMeshProUGUI attempt;
     private float wordScale = 1f;
 
-    public void Build()
+    public void Build(bool showAttempt)
     {
         var canvasGo = new GameObject("HumanTetrisCanvas", typeof(Canvas), typeof(CanvasScaler));
         var canvas = canvasGo.GetComponent<Canvas>();
@@ -20,13 +21,19 @@ public class HumanTetrisHUD : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920, 1080);
         scaler.matchWidthOrHeight = 0.5f;
 
-        // Qaralma (aşağıda)
+        // Qaralma (ən altda)
         fade = CreateFullscreenImage(canvasGo.transform, "Fade");
         fade.color = new Color(0, 0, 0, 0);
 
-        // Söz (qaralmanın üstündə)
+        // Dövr / silüet / söz məlumatı (sol aşağıda, qaralmanın üstündə)
+        attempt = CreateText(canvasGo.transform, "Attempt",
+            new Vector2(0f, 0f), new Vector2(30f, 20f), new Vector2(1600f, 60f), 40f);
+        attempt.alignment = TextAlignmentOptions.BottomLeft;
+        attempt.gameObject.SetActive(showAttempt);
+
+        // Söz (ortada, ən üstdə)
         word = CreateText(canvasGo.transform, "Word",
-            new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1800, 400), 200);
+            new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1800f, 400f), 200f);
         word.gameObject.SetActive(false);
     }
 
@@ -37,6 +44,11 @@ public class HumanTetrisHUD : MonoBehaviour
     }
 
     public void SetFade(float alpha) => fade.color = new Color(0, 0, 0, alpha);
+
+    public void SetAttempt(string s)
+    {
+        if (attempt != null) attempt.text = s;
+    }
 
     public void ShowWord(string s)
     {

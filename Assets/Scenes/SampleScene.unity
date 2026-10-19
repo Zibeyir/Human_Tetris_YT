@@ -179,7 +179,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 47
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -528,9 +528,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 913581407}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 40}
-  m_LocalScale: {x: 80, y: 45, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.1, z: -5}
+  m_LocalScale: {x: 2.91, y: 1.65, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -652,6 +652,40 @@ MonoBehaviour:
   hitDistance: 1.6
   panelFraction: 0.72
   imageAspect: 1.7777778
+  spawnDistance: 5
+  approachCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.78777575
+      value: 0.20140123
+      inSlope: 0.5331943
+      outSlope: 0.5331943
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.1882022
+      outWeight: 0.31930417
+    - serializedVersion: 3
+      time: 0.99749756
+      value: 0.589077
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   blinkObject: {fileID: 2033358931}
   blinkFitToPanel: 1
   blinkLocalPosition: {x: 0, y: 0, z: -0.03}
@@ -665,9 +699,9 @@ MonoBehaviour:
   preCoverWait: 0.5
   comingSoonHold: 1
   riseTime: 0.8
-  zoomTime: 1.4
-  fadeStart: 0.6
-  fadeOutTime: 0.5
+  zoomTime: 2.8
+  fadeStart: 0.75
+  fadeOutTime: 1.2
   wordTime: 1.2
   bonusTime: 1.5
   baseCountdown: 3
@@ -802,27 +836,40 @@ MonoBehaviour:
   defaultDifficulty: 2
   wordEveryMin: 5
   wordEveryMax: 6
-  words:
-  - Nice!
-  - Great!
-  - Awesome!
-  - Well Done!
-  - Superb!
-  - Keep Going!
-  - Perfect!
-  - Amazing!
-  - Good Job!
-  - Fantastic!
-  - You Got This!
-  - Epic!
-  - Brilliant!
-  - Smooth Moves!
-  - Unstoppable!
-  - On Fire!
-  - Crushing It!
-  - Champion!
-  - Excellent!
-  - Respect!
+  wordEntries:
+  - text: Nice!
+    sound: {fileID: 0}
+  - text: Great!
+    sound: {fileID: 0}
+  - text: Awesome!
+    sound: {fileID: 0}
+  - text: Well Done!
+    sound: {fileID: 0}
+  - text: Superb!
+    sound: {fileID: 0}
+  - text: Keep Going!
+    sound: {fileID: 0}
+  - text: Perfect!
+    sound: {fileID: 0}
+  - text: Amazing!
+    sound: {fileID: 0}
+  - text: Good Job!
+    sound: {fileID: 0}
+  - text: Fantastic!
+    sound: {fileID: 0}
+  - text: You Got This!
+    sound: {fileID: 0}
+  - text: Epic!
+    sound: {fileID: 0}
+  - text: Brilliant!
+    sound: {fileID: 0}
+  - text: Unstoppable!
+    sound: {fileID: 0}
+  - text: On Fire!
+    sound: {fileID: 0}
+  - text: Champion!
+    sound: {fileID: 0}
+  defaultWordSound: {fileID: 0}
   bonusImages: []
   bonusEvery: 4
   bonusIsCutout: 1
@@ -830,8 +877,8 @@ MonoBehaviour:
   signalSfx: {fileID: 0}
   countdownSfx: {fileID: 0}
   whooshSfx: {fileID: 0}
-  wordSfx: {fileID: 0}
   sfxVolume: 1
+  showAttemptLabel: 1
   autoStart: 1
 --- !u!82 &1444486758
 AudioSource:
@@ -1150,7 +1197,7 @@ Transform:
   m_GameObject: {fileID: 2033358931}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 39.13}
+  m_LocalPosition: {x: 0, y: 0, z: 79}
   m_LocalScale: {x: 45, y: 45, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

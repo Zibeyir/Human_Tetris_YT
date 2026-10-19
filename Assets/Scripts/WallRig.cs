@@ -6,8 +6,8 @@ public class WallRig : MonoBehaviour
     private const float FrameThickness = 0.06f;
     private const float Depth = 0.9f;
     private const float RailThin = 0.05f;
-    private const float FrontZ = -0.02f;   // Coming Soon (öndə)
-    private const float BackZ = 0.02f;     // Silüet (arxada)
+    private const float FrontZ = -0.1f;   // Coming Soon (öndə, əvvəl -0.02 idi)
+    private const float BackZ = 0f;       // Silüet (arxada, əvvəl 0.02 idi)
 
     private Camera cam;
     private Transform root;

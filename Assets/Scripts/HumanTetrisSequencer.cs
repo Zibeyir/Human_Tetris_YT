@@ -3,6 +3,14 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
+[System.Serializable]
+public class WordEntry
+{
+    public string text = "Nice!";
+    [Tooltip("Bu söz çıxanda çalınacaq səs. Boş qalsa, Default Word Sound çalınır.")]
+    public AudioClip sound;
+}
+
 [RequireComponent(typeof(AudioSource))]
 public class HumanTetrisSequencer : MonoBehaviour
 {
@@ -20,18 +28,20 @@ public class HumanTetrisSequencer : MonoBehaviour
     [Range(0.4f, 0.95f)] public float panelFraction = 0.72f;
     public float imageAspect = 16f / 9f;
 
-    [Header("Yanıb-sönən obyekt (sizin Quad)")]
-    [Tooltip("Səhnədəki öz Quad-ınızı buraya sürükləyin. Yanıb-sönəcək obyekt budur.")]
+    [Header("Uzaq spawn və yaxınlaşma")]
+    [Tooltip("Silüet və Coming Soon bu məsafədə yaranır (metr). Böyük = daha uzaq, daha kiçik görünür.")]
+    public float spawnDistance = 40f;
+    [Tooltip("Yaxınlaşma əyrisi. Ease-in-out: yavaş başlayır, yavaş bitir.")]
+    public AnimationCurve approachCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+
+    [Header("Yanıb-sönən Quad (sizin obyekt)")]
     public GameObject blinkObject;
-    [Tooltip("Açsanız Quad qapının ölçüsünə bərabər olur.")]
     public bool blinkFitToPanel = true;
-    [Tooltip("Qapıya nisbətən mövqe. Z mənfi olsun ki, silüetin önündə olsun.")]
     public Vector3 blinkLocalPosition = new Vector3(0f, 0f, -0.03f);
     public int blinkCount = 3;
     public float blinkInterval = 0.15f;
 
-    [Header("Geri sayım (Canvas-dakı TextMeshPro mətni)")]
-    [Tooltip("Canvas > UI > Text - TextMeshPro yaradıb buraya sürükləyin.")]
+    [Header("Geri sayım (Canvas TMP mətni)")]
     public TextMeshProUGUI countdownText;
     public float countdownStartScale = 1.4f;
 
@@ -39,12 +49,12 @@ public class HumanTetrisSequencer : MonoBehaviour
     public float fadeInTime = 0.6f;
     public float emptyGateTime = 0.8f;
     public float dropTime = 0.9f;
-    public float preCoverWait = 0.5f;      // silüet düşəndən sonra
-    public float comingSoonHold = 0.6f;    // Coming Soon qapıda dayanma
-    public float riseTime = 0.8f;          // Coming Soon yuxarı qalxma
-    public float zoomTime = 1.4f;          // silüetin ekrana gəlmə müddəti
-    [Range(0f, 1f)] public float fadeStart = 0.6f;  // zoom-un neçə faizindən silüet şəffaflaşır
-    public float fadeOutTime = 0.5f;       // yalnız söz dövründə qaralma
+    public float preCoverWait = 0.8f;
+    public float comingSoonHold = 0.6f;
+    public float riseTime = 0.8f;
+    public float zoomTime = 2.8f;
+    [Range(0f, 1f)] public float fadeStart = 0.75f;
+    public float fadeOutTime = 1.2f;
     public float wordTime = 1.2f;
     public float bonusTime = 1.5f;
 
@@ -58,19 +68,34 @@ public class HumanTetrisSequencer : MonoBehaviour
     [Range(1, 5)] public int defaultDifficulty = 1;
 
     [Header("Söz tezliyi")]
-    [Min(1)] public int wordEveryMin = 5;
-    [Min(1)] public int wordEveryMax = 6;
+    [Tooltip("Söz neçə dövrdən bir çıxsın. Min 4, Max 5 = hər dəfə 4 və ya 5 dövrdən bir təsadüfi.")]
+    [Min(1)] public int wordEveryMin = 4;
+    [Min(1)] public int wordEveryMax = 5;
 
-    [Header("İngilis sözləri")]
-    public List<string> words = new List<string>
+    [Header("İngilis sözləri (hər sözün öz səsi)")]
+    public List<WordEntry> wordEntries = new List<WordEntry>
     {
-        "Nice!", "Great!", "Awesome!", "Well Done!", "Superb!", "Keep Going!",
-        "Perfect!", "Amazing!", "Good Job!", "Fantastic!", "You Got This!",
-        "Epic!", "Brilliant!", "Smooth Moves!", "Unstoppable!", "On Fire!",
-        "Crushing It!", "Champion!", "Excellent!", "Respect!"
+        new WordEntry { text = "Nice!" },
+        new WordEntry { text = "Great!" },
+        new WordEntry { text = "Awesome!" },
+        new WordEntry { text = "Well Done!" },
+        new WordEntry { text = "Superb!" },
+        new WordEntry { text = "Keep Going!" },
+        new WordEntry { text = "Perfect!" },
+        new WordEntry { text = "Amazing!" },
+        new WordEntry { text = "Good Job!" },
+        new WordEntry { text = "Fantastic!" },
+        new WordEntry { text = "You Got This!" },
+        new WordEntry { text = "Epic!" },
+        new WordEntry { text = "Brilliant!" },
+        new WordEntry { text = "Unstoppable!" },
+        new WordEntry { text = "On Fire!" },
+        new WordEntry { text = "Champion!" },
     };
+    [Tooltip("Sözün öz səsi boş qalanda çalınan ehtiyat səs.")]
+    public AudioClip defaultWordSound;
 
-    [Header("Bonus şəkil (qapıda, Coming Soon yerinə)")]
+    [Header("Bonus şəkil (qapıda)")]
     public List<Texture2D> bonusImages = new List<Texture2D>();
     public int bonusEvery = 4;
     public bool bonusIsCutout = true;
@@ -80,8 +105,11 @@ public class HumanTetrisSequencer : MonoBehaviour
     public AudioClip signalSfx;
     public AudioClip countdownSfx;
     public AudioClip whooshSfx;
-    public AudioClip wordSfx;
     [Range(0f, 1f)] public float sfxVolume = 1f;
+
+    [Header("Debug (yazıya bax)")]
+    [Tooltip("Aşağıda dövr və silüet nömrəsini göstərir. Videonu çəkməzdən əvvəl söndürün.")]
+    public bool showAttemptLabel = true;
 
     [Header("Control")]
     public bool autoStart = true;
@@ -91,12 +119,12 @@ public class HumanTetrisSequencer : MonoBehaviour
     private AudioSource sfx;
     private Shader unlitShader;
     private Coroutine loopRoutine;
-    private Queue<string> wordBag = new Queue<string>();
-    private string lastWord = "";
+    private Queue<int> wordBag = new Queue<int>();
+    private int lastWordIndex = -1;
     private int bonusIndex = 0;
     private bool screenIsBlack = true;
 
-    // Render queue: silüet (3000) < Coming Soon (3001) < yanıb-sönən obyekt (3002)
+    // Render queue: silüet (3000) < Coming Soon (3001) < yanıb-sönən Quad (3002)
     const int SilhouetteQueue = 3000;
     const int ComingSoonQueue = 3001;
     const int BlinkQueue = 3002;
@@ -124,7 +152,7 @@ public class HumanTetrisSequencer : MonoBehaviour
         SetupBlinkObject();
 
         hud = gameObject.AddComponent<HumanTetrisHUD>();
-        hud.Build();
+        hud.Build(showAttemptLabel);
 
         if (countdownText != null) countdownText.gameObject.SetActive(false);
     }
@@ -200,7 +228,7 @@ public class HumanTetrisSequencer : MonoBehaviour
             untilWord--;
             bool showWord = untilWord <= 0;
 
-            yield return PlayCycle(cycle, showWord);
+            yield return PlayCycle(cycle, showWord, untilWord);
 
             if (showWord) untilWord = RollWordGap();
             cycle++;
@@ -214,13 +242,20 @@ public class HumanTetrisSequencer : MonoBehaviour
         return Random.Range(min, max + 1);
     }
 
-    IEnumerator PlayCycle(int cycle, bool showWord)
+    IEnumerator PlayCycle(int cycle, bool showWord, int cyclesToWord)
     {
-        WallEntry pose = walls[cycle % walls.Count];
+        int idx = cycle % walls.Count;
+        WallEntry pose = walls[idx];
+
+        string wordInfo = showWord ? "söz BU dövrdə" : $"söz {cyclesToWord} dövrdən sonra";
+        hud.SetAttempt($"Dövr {cycle + 1}   |   Silüet {idx + 1}/{walls.Count}   |   {wordInfo}");
+
         if (pose.image == null) yield break;
 
-        // A) Boş qapı
-        rig.SetDistance(hitDistance);
+        float startY = DropStartAt(spawnDistance);
+
+        // A) Boş qapı, uzaqda
+        rig.SetDistance(spawnDistance);
         rig.HideFront();
         rig.HideSilhouette();
         SetBlink(false);
@@ -231,11 +266,11 @@ public class HumanTetrisSequencer : MonoBehaviour
         if (bonusImages.Count > 0 && bonusEvery > 0 && cycle % bonusEvery == bonusEvery - 1)
             yield return PlayBonus();
 
-        // B) Silüet arxada yuxarıdan düşür
+        // B) Silüet arxada yuxarıdan düşür və qapıda qalır
         Material silMat = MakeSilhouetteMat(pose.image);
         rig.ShowSilhouette(silMat);
-        rig.SetSilhouetteY(rig.DropStartY);
-        yield return Slide(rig.SetSilhouetteY, rig.DropStartY, 0f, dropTime, dropSfx);
+        rig.SetSilhouetteY(startY);
+        yield return Slide(rig.SetSilhouetteY, startY, 0f, dropTime, dropSfx);
         yield return Wait(preCoverWait);
 
         // C) Coming Soon önə düşür, silüeti örtür, dayanır, yuxarı qalxır
@@ -246,11 +281,11 @@ public class HumanTetrisSequencer : MonoBehaviour
                 mainTexture = comingSoonImage,
                 renderQueue = ComingSoonQueue
             };
-            rig.SetFrontY(rig.DropStartY);
+            rig.SetFrontY(startY);
             rig.ShowFront(csMat);
-            yield return Slide(rig.SetFrontY, rig.DropStartY, 0f, dropTime, dropSfx);
+            yield return Slide(rig.SetFrontY, startY, 0f, dropTime, dropSfx);
             yield return Wait(comingSoonHold);
-            yield return Slide(rig.SetFrontY, 0f, rig.DropStartY, riseTime, null);
+            yield return Slide(rig.SetFrontY, 0f, startY, riseTime, null);
             rig.HideFront();
             Destroy(csMat);
         }
@@ -258,12 +293,11 @@ public class HumanTetrisSequencer : MonoBehaviour
         // D) Sizin Quad yanıb-sönür (silüet yanmır)
         yield return Blink();
 
-        // E) Geri sayım (Canvas mətni)
+        // E) Geri sayım
         yield return Countdown(CountdownFor(pose));
 
-        // F) Silüet ekrana yaxınlaşır və sonda şəffaflaşır
+        // F) Silüet uzaqdan yaxınlaşır və gec şəffaflaşır
         yield return Zoom(showWord);
-        rig.HideSilhouette();
         Destroy(silMat);
 
         // G) Yalnız söz dövründə
@@ -335,6 +369,8 @@ public class HumanTetrisSequencer : MonoBehaviour
     IEnumerator Zoom(bool toBlack)
     {
         float near = targetCamera.nearClipPlane + 0.05f;
+        float invFar = 1f / spawnDistance;
+        float invNear = 1f / near;
         PlaySfx(whooshSfx);
 
         float t = 0f;
@@ -342,8 +378,16 @@ public class HumanTetrisSequencer : MonoBehaviour
         {
             t += Time.deltaTime;
             float u = Mathf.Clamp01(t / zoomTime);
-            rig.SetDistance(Mathf.Lerp(hitDistance, near, u * u));
-            rig.SetSilhouetteAlpha(1f - Mathf.InverseLerp(fadeStart, 1f, u));
+
+            // Tərs məsafə üzrə interpolyasiya: ekrandakı ölçü bərabər artır
+            float k = approachCurve.Evaluate(u);
+            float inv = Mathf.Lerp(invFar, invNear, k);
+            rig.SetDistance(1f / inv);
+
+            // Gec və yumşaq şəffaflaşma
+            float fadeT = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(fadeStart, 1f, u));
+            rig.SetSilhouetteAlpha(1f - fadeT);
+
             yield return null;
         }
 
@@ -375,14 +419,15 @@ public class HumanTetrisSequencer : MonoBehaviour
 
     IEnumerator ShowWord()
     {
-        string w = NextWord();
-        if (string.IsNullOrEmpty(w))
+        WordEntry w = NextWord();
+        if (w == null || string.IsNullOrEmpty(w.text))
         {
             yield return Wait(0.3f);
             yield break;
         }
-        hud.ShowWord(w);
-        PlaySfx(wordSfx);
+
+        hud.ShowWord(w.text);
+        PlaySfx(w.sound != null ? w.sound : defaultWordSound);
         yield return Wait(wordTime);
         hud.HideWord();
     }
@@ -392,13 +437,28 @@ public class HumanTetrisSequencer : MonoBehaviour
         Texture2D tex = bonusImages[bonusIndex % bonusImages.Count];
         bonusIndex++;
 
+        float startY = DropStartAt(spawnDistance);
         Material m = MakeMat(tex, bonusIsCutout);
-        rig.SetFrontY(rig.DropStartY);
+        rig.SetFrontY(startY);
         rig.ShowFront(m);
-        yield return Slide(rig.SetFrontY, rig.DropStartY, 0f, dropTime, dropSfx);
+        yield return Slide(rig.SetFrontY, startY, 0f, dropTime, dropSfx);
         yield return Wait(bonusTime);
         rig.HideFront();
         Destroy(m);
+    }
+
+    // ---------- MƏSAFƏ YARDIMÇILARI ----------
+
+    // Verilmiş məsafədə kameranın yarı görüş hündürlüyü (dünya vahidi)
+    float HalfViewAt(float d)
+    {
+        return d * Mathf.Tan(targetCamera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+    }
+
+    // Verilmiş məsafədə, qapının tamamilə ekranın yuxarısından kənarda başladığı Y
+    float DropStartAt(float d)
+    {
+        return HalfViewAt(d) + rig.PanelH * 0.75f;
     }
 
     // ---------- YARDIMÇILAR ----------
@@ -434,24 +494,28 @@ public class HumanTetrisSequencer : MonoBehaviour
         return Mathf.Clamp(baseCountdown + (e.difficulty - 1) * extraPerLevel, 1, 15);
     }
 
-    string NextWord()
+    WordEntry NextWord()
     {
-        if (words.Count == 0) return "";
+        if (wordEntries.Count == 0) return null;
 
         if (wordBag.Count == 0)
         {
-            var list = new List<string>(words);
-            Shuffle(list);
-            if (list.Count > 1 && list[0] == lastWord)
-                (list[0], list[1]) = (list[1], list[0]);
-            foreach (var w in list) wordBag.Enqueue(w);
+            var order = new List<int>();
+            for (int i = 0; i < wordEntries.Count; i++) order.Add(i);
+            Shuffle(order);
+
+            // Bir sözdən sonra eyni söz dərhal təkrar gəlməsin
+            if (order.Count > 1 && order[0] == lastWordIndex)
+                (order[0], order[1]) = (order[1], order[0]);
+
+            foreach (int i in order) wordBag.Enqueue(i);
         }
 
-        lastWord = wordBag.Dequeue();
-        return lastWord;
+        lastWordIndex = wordBag.Dequeue();
+        return wordEntries[lastWordIndex];
     }
 
-    void Shuffle(List<string> list)
+    void Shuffle(List<int> list)
     {
         for (int i = list.Count - 1; i > 0; i--)
         {
