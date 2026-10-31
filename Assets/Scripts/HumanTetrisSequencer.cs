@@ -22,6 +22,7 @@ public class HumanTetrisSequencer : MonoBehaviour
     [Header("Shader")]
     public Shader cutoutShader;
     [Range(0.02f, 0.6f)] public float cutoutThreshold = 0.2f;
+    [Range(0f, 1f)] public float silhouetteOpacity = 0.6f;
 
     [Header("Gate")]
     public float hitDistance = 1.6f;
@@ -35,11 +36,11 @@ public class HumanTetrisSequencer : MonoBehaviour
     public AnimationCurve approachCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     [Header("Yanıb-sönən Quad (sizin obyekt)")]
-    public GameObject blinkObject;
-    public bool blinkFitToPanel = true;
-    public Vector3 blinkLocalPosition = new Vector3(0f, 0f, -0.03f);
-    public int blinkCount = 3;
-    public float blinkInterval = 0.15f;
+    //public GameObject blinkObject;
+    //public bool blinkFitToPanel = true;
+    //public Vector3 blinkLocalPosition = new Vector3(0f, 0f, -0.03f);
+    //public int blinkCount = 3;
+    //public float blinkInterval = 0.15f;
 
     [Header("Geri sayım (Canvas TMP mətni)")]
     public TextMeshProUGUI countdownText;
@@ -164,18 +165,18 @@ public class HumanTetrisSequencer : MonoBehaviour
 
     void SetupBlinkObject()
     {
-        if (blinkObject == null) return;
+        //if (blinkObject == null) return;
 
-        Transform t = blinkObject.transform;
-        t.SetParent(rig.Root, false);
-        t.localPosition = blinkLocalPosition;
-        t.localRotation = Quaternion.identity;
-        if (blinkFitToPanel) t.localScale = new Vector3(rig.PanelW, rig.PanelH, 1f);
+        //Transform t = blinkObject.transform;
+        //t.SetParent(rig.Root, false);
+        //t.localPosition = blinkLocalPosition;
+        //t.localRotation = Quaternion.identity;
+        //if (blinkFitToPanel) t.localScale = new Vector3(rig.PanelW, rig.PanelH, 1f);
 
-        foreach (var r in blinkObject.GetComponentsInChildren<Renderer>())
-            r.material.renderQueue = BlinkQueue;
+        //foreach (var r in blinkObject.GetComponentsInChildren<Renderer>())
+        //    r.material.renderQueue = BlinkQueue;
 
-        blinkObject.SetActive(false);
+        //blinkObject.SetActive(false);
     }
 
     [ContextMenu("Restart")]
@@ -258,7 +259,7 @@ public class HumanTetrisSequencer : MonoBehaviour
         rig.SetDistance(spawnDistance);
         rig.HideFront();
         rig.HideSilhouette();
-        SetBlink(false);
+        //SetBlink(false);
         if (screenIsBlack) yield return Fade(1f, 0f, fadeInTime);
         yield return Wait(emptyGateTime);
 
@@ -291,7 +292,7 @@ public class HumanTetrisSequencer : MonoBehaviour
         }
 
         // D) Sizin Quad yanıb-sönür (silüet yanmır)
-        yield return Blink();
+        //yield return Blink();
 
         // E) Geri sayım
         yield return Countdown(CountdownFor(pose));
@@ -306,22 +307,22 @@ public class HumanTetrisSequencer : MonoBehaviour
 
     // ---------- ADDIMLAR ----------
 
-    IEnumerator Blink()
-    {
-        for (int i = 0; i < blinkCount; i++)
-        {
-            SetBlink(true);
-            PlaySfx(signalSfx);
-            yield return Wait(blinkInterval);
-            SetBlink(false);
-            yield return Wait(blinkInterval);
-        }
-    }
+    //IEnumerator Blink()
+    //{
+    //    for (int i = 0; i < blinkCount; i++)
+    //    {
+    //        SetBlink(true);
+    //        PlaySfx(signalSfx);
+    //        yield return Wait(blinkInterval);
+    //        SetBlink(false);
+    //        yield return Wait(blinkInterval);
+    //    }
+    //}
 
-    void SetBlink(bool on)
-    {
-        if (blinkObject != null) blinkObject.SetActive(on);
-    }
+    //void SetBlink(bool on)
+    //{
+    //    if (blinkObject != null) blinkObject.SetActive(on);
+    //}
 
     IEnumerator Countdown(int steps)
     {
@@ -471,6 +472,7 @@ public class HumanTetrisSequencer : MonoBehaviour
             renderQueue = SilhouetteQueue
         };
         m.SetFloat("_Threshold", cutoutThreshold);
+        m.SetFloat("_SilhouetteOpacity", silhouetteOpacity);
         m.SetFloat("_Alpha", 1f);
         return m;
     }
@@ -481,6 +483,7 @@ public class HumanTetrisSequencer : MonoBehaviour
         {
             var m = new Material(cutoutShader) { mainTexture = tex, renderQueue = SilhouetteQueue };
             m.SetFloat("_Threshold", cutoutThreshold);
+            m.SetFloat("_SilhouetteOpacity", silhouetteOpacity);
             m.SetFloat("_Alpha", 1f);
             return m;
         }
