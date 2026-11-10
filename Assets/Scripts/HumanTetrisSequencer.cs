@@ -16,6 +16,8 @@ public class HumanTetrisSequencer : MonoBehaviour
 {
     [Header("Scene")]
     public Camera targetCamera;
+    public Transform  target;
+
     public Texture2D comingSoonImage;
     public AudioSource music;
 
@@ -35,16 +37,14 @@ public class HumanTetrisSequencer : MonoBehaviour
     [Tooltip("Yaxınlaşma əyrisi. Ease-in-out: yavaş başlayır, yavaş bitir.")]
     public AnimationCurve approachCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
-    [Header("Yanıb-sönən Quad (sizin obyekt)")]
-    //public GameObject blinkObject;
-    //public bool blinkFitToPanel = true;
-    //public Vector3 blinkLocalPosition = new Vector3(0f, 0f, -0.03f);
-    //public int blinkCount = 3;
-    //public float blinkInterval = 0.15f;
-
+    [Header("Mission Number (Canvas TMP mətni)")]
+    public TextMeshProUGUI missionNumText;
     [Header("Geri sayım (Canvas TMP mətni)")]
     public TextMeshProUGUI countdownText;
-    public float countdownStartScale = 1.4f;
+    [Tooltip("Hər rəqəm ekranda bu qədər böyüyüb şəffaflaşır.")]
+    public float countdownGrowth = 1.3f;
+    [Tooltip("Hər rəqəmin ekranda qalma və şəffaflaşma müddəti (saniyə).")]
+    public float countdownDuration = 1f;
 
     [Header("Timing (saniyə)")]
     public float fadeInTime = 0.6f;
@@ -103,9 +103,10 @@ public class HumanTetrisSequencer : MonoBehaviour
 
     [Header("Səslər")]
     public AudioClip dropSfx;
-    public AudioClip signalSfx;
     public AudioClip countdownSfx;
     public AudioClip whooshSfx;
+    [Tooltip("Silüet ekrana çatanda çalınan səs.")]
+    public AudioClip arrivalSfx;
     [Range(0f, 1f)] public float sfxVolume = 1f;
 
     [Header("Debug (yazıya bax)")]
@@ -124,11 +125,11 @@ public class HumanTetrisSequencer : MonoBehaviour
     private int lastWordIndex = -1;
     private int bonusIndex = 0;
     private bool screenIsBlack = true;
+    private Vector3 countdownBaseScale = Vector3.one;
 
-    // Render queue: silüet (3000) < Coming Soon (3001) < yanıb-sönən Quad (3002)
+    // Render queue: silüet (3000) < Coming Soon (3001)
     const int SilhouetteQueue = 3000;
     const int ComingSoonQueue = 3001;
-    const int BlinkQueue = 3002;
 
     // ---------- LIFECYCLE ----------
 
@@ -148,35 +149,21 @@ public class HumanTetrisSequencer : MonoBehaviour
         }
 
         rig = gameObject.AddComponent<WallRig>();
-        rig.Init(targetCamera, hitDistance, panelFraction, imageAspect);
-
-        SetupBlinkObject();
+        rig.Init(targetCamera, target, hitDistance, panelFraction, imageAspect);
 
         hud = gameObject.AddComponent<HumanTetrisHUD>();
-        hud.Build(showAttemptLabel);
+        hud.Build(showAttemptLabel, missionNumText);
 
-        if (countdownText != null) countdownText.gameObject.SetActive(false);
+        if (countdownText != null)
+        {
+            countdownBaseScale = countdownText.transform.localScale;
+            countdownText.gameObject.SetActive(false);
+        }
     }
 
     void Start()
     {
         if (autoStart) StartLoop();
-    }
-
-    void SetupBlinkObject()
-    {
-        //if (blinkObject == null) return;
-
-        //Transform t = blinkObject.transform;
-        //t.SetParent(rig.Root, false);
-        //t.localPosition = blinkLocalPosition;
-        //t.localRotation = Quaternion.identity;
-        //if (blinkFitToPanel) t.localScale = new Vector3(rig.PanelW, rig.PanelH, 1f);
-
-        //foreach (var r in blinkObject.GetComponentsInChildren<Renderer>())
-        //    r.material.renderQueue = BlinkQueue;
-
-        //blinkObject.SetActive(false);
     }
 
     [ContextMenu("Restart")]
@@ -248,8 +235,8 @@ public class HumanTetrisSequencer : MonoBehaviour
         int idx = cycle % walls.Count;
         WallEntry pose = walls[idx];
 
-        string wordInfo = showWord ? "söz BU dövrdə" : $"söz {cyclesToWord} dövrdən sonra";
-        hud.SetAttempt($"Dövr {cycle + 1}   |   Silüet {idx + 1}/{walls.Count}   |   {wordInfo}");
+        string wordInfo = showWord ? "Mission" : $" {cyclesToWord} dövrdən sonra";
+        hud.SetAttempt($"MISSION {idx + 1}/{walls.Count}");
 
         if (pose.image == null) yield break;
 
@@ -259,7 +246,6 @@ public class HumanTetrisSequencer : MonoBehaviour
         rig.SetDistance(spawnDistance);
         rig.HideFront();
         rig.HideSilhouette();
-        //SetBlink(false);
         if (screenIsBlack) yield return Fade(1f, 0f, fadeInTime);
         yield return Wait(emptyGateTime);
 
@@ -267,17 +253,11 @@ public class HumanTetrisSequencer : MonoBehaviour
         if (bonusImages.Count > 0 && bonusEvery > 0 && cycle % bonusEvery == bonusEvery - 1)
             yield return PlayBonus();
 
-        // B) Silüet arxada yuxarıdan düşür və qapıda qalır
-        Material silMat = MakeSilhouetteMat(pose.image);
-        rig.ShowSilhouette(silMat);
-        rig.SetSilhouetteY(startY);
-        yield return Slide(rig.SetSilhouetteY, startY, 0f, dropTime, dropSfx);
-        yield return Wait(preCoverWait);
-
-        // C) Coming Soon önə düşür, silüeti örtür, dayanır, yuxarı qalxır
+        // B) Coming Soon yuxarıdan düşür və qapıda dayanır
+        Material csMat = null;
         if (comingSoonImage != null)
         {
-            Material csMat = new Material(unlitShader)
+            csMat = new Material(unlitShader)
             {
                 mainTexture = comingSoonImage,
                 renderQueue = ComingSoonQueue
@@ -286,18 +266,26 @@ public class HumanTetrisSequencer : MonoBehaviour
             rig.ShowFront(csMat);
             yield return Slide(rig.SetFrontY, startY, 0f, dropTime, dropSfx);
             yield return Wait(comingSoonHold);
-            yield return Slide(rig.SetFrontY, 0f, startY, riseTime, null);
+        }
+
+        // C) Silüet Coming Soon-un arxasında yaranır (yuxarıdan düşmür)
+        Material silMat = MakeSilhouetteMat(pose.image);
+        rig.SetSilhouetteY(0f);
+        rig.ShowSilhouette(silMat);
+        yield return Wait(preCoverWait);
+
+        // D) Coming Soon yuxarı qalxır, silüet görünür
+        if (csMat != null)
+        {
+            yield return Slide(rig.SetFrontY, 0f, startY, riseTime, dropSfx);
             rig.HideFront();
             Destroy(csMat);
         }
 
-        // D) Sizin Quad yanıb-sönür (silüet yanmır)
-        //yield return Blink();
-
         // E) Geri sayım
         yield return Countdown(CountdownFor(pose));
 
-        // F) Silüet uzaqdan yaxınlaşır və gec şəffaflaşır
+        // F) Silüet uzaqdan yaxınlaşır, çatanda səs çalınır, sonda şəffaflaşır
         yield return Zoom(showWord);
         Destroy(silMat);
 
@@ -307,49 +295,38 @@ public class HumanTetrisSequencer : MonoBehaviour
 
     // ---------- ADDIMLAR ----------
 
-    //IEnumerator Blink()
-    //{
-    //    for (int i = 0; i < blinkCount; i++)
-    //    {
-    //        SetBlink(true);
-    //        PlaySfx(signalSfx);
-    //        yield return Wait(blinkInterval);
-    //        SetBlink(false);
-    //        yield return Wait(blinkInterval);
-    //    }
-    //}
-
-    //void SetBlink(bool on)
-    //{
-    //    if (blinkObject != null) blinkObject.SetActive(on);
-    //}
-
     IEnumerator Countdown(int steps)
     {
-        if (countdownText != null) countdownText.gameObject.SetActive(true);
+        if (countdownText == null) yield break;
+
+        Transform tr = countdownText.transform;
+        Color baseColor = countdownText.color;
+        countdownText.gameObject.SetActive(true);
 
         for (int n = steps; n >= 1; n--)
         {
-            if (countdownText != null) countdownText.text = n.ToString();
+            countdownText.text = n.ToString();
             PlaySfx(countdownSfx);
-            yield return Pulse(1f);
+
+            float t = 0f;
+            while (t < countdownDuration)
+            {
+                t += Time.deltaTime;
+                float k = Mathf.Clamp01(t / countdownDuration);
+
+                tr.localScale = countdownBaseScale * Mathf.Lerp(1f, countdownGrowth, k);
+
+                Color c = baseColor;
+                c.a = baseColor.a * (1f - k);
+                countdownText.color = c;
+
+                yield return null;
+            }
         }
 
-        if (countdownText != null) countdownText.gameObject.SetActive(false);
-    }
-
-    IEnumerator Pulse(float duration)
-    {
-        float t = 0f;
-        while (t < duration)
-        {
-            t += Time.deltaTime;
-            float k = Mathf.Clamp01(t / duration);
-            float s = Mathf.Lerp(countdownStartScale, 1f, k);
-            if (countdownText != null) countdownText.transform.localScale = Vector3.one * s;
-            yield return null;
-        }
-        if (countdownText != null) countdownText.transform.localScale = Vector3.one;
+        countdownText.gameObject.SetActive(false);
+        tr.localScale = countdownBaseScale;
+        countdownText.color = baseColor;
     }
 
     IEnumerator Slide(System.Action<float> setY, float from, float to, float dur, AudioClip sound)
@@ -369,23 +346,32 @@ public class HumanTetrisSequencer : MonoBehaviour
 
     IEnumerator Zoom(bool toBlack)
     {
-        float near = targetCamera.nearClipPlane + 0.05f;
+        float near = 0.2f ;
+        Debug.Log($"Zoom: near={near}, spawnDistance={spawnDistance}, hitDistance={hitDistance}");
         float invFar = 1f / spawnDistance;
         float invNear = 1f / near;
         PlaySfx(whooshSfx);
 
+        bool arrived = false;
         float t = 0f;
+
         while (t < zoomTime)
         {
             t += Time.deltaTime;
-            float u = Mathf.Clamp01(t / zoomTime);
+            float u = Mathf.Clamp01(t/ zoomTime);
 
-            // Tərs məsafə üzrə interpolyasiya: ekrandakı ölçü bərabər artır
             float k = approachCurve.Evaluate(u);
             float inv = Mathf.Lerp(invFar, invNear, k);
-            rig.SetDistance(1f / inv);
+            float dist = 1f / inv;
+            rig.SetDistance(dist);
 
-            // Gec və yumşaq şəffaflaşma
+            // Silüet ekranı doldurmağa başlayanda səs
+            if (!arrived && dist <= hitDistance)
+            {
+                arrived = true;
+                PlaySfx(arrivalSfx);
+            }
+
             float fadeT = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(fadeStart, 1f, u));
             rig.SetSilhouetteAlpha(1f - fadeT);
 

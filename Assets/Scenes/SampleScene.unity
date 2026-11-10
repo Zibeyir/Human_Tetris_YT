@@ -179,7 +179,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 47
+  field of view: 32
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -529,8 +529,39 @@ Transform:
   m_GameObject: {fileID: 913581407}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.1, z: -5}
+  m_LocalPosition: {x: 0, y: 1.1, z: -3.2}
   m_LocalScale: {x: 2.91, y: 1.65, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &953563495
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 953563496}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &953563496
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 953563495}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -614,6 +645,142 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1178978991
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1178978992}
+  - component: {fileID: 1178978994}
+  - component: {fileID: 1178978993}
+  m_Layer: 5
+  m_Name: Mission Text (TMP) (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1178978992
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1178978991}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1427179428}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 89, y: -10}
+  m_SizeDelta: {x: 555.7279, y: 188.3386}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &1178978993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1178978991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 1
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  m_sharedMaterial: {fileID: 2140474, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 1
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 51.85
+  m_fontSizeBase: 51.85
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1178978994
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1178978991}
+  m_CullTransparentMesh: 1
 --- !u!1 &1399039932
 GameObject:
   m_ObjectHideFlags: 0
@@ -652,7 +819,7 @@ VideoPlayer:
   m_DataSource: 0
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
-  m_AudioOutputMode: 2
+  m_AudioOutputMode: 0
   m_TargetAudioSources:
   - {fileID: 0}
   m_DirectAudioVolumes:
@@ -777,6 +944,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1646963572}
+  - {fileID: 1178978992}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -795,6 +963,7 @@ GameObject:
   - component: {fileID: 1444486759}
   - component: {fileID: 1444486758}
   - component: {fileID: 1444486757}
+  - component: {fileID: 1444486760}
   m_Layer: 0
   m_Name: HumanTetrisSequencer
   m_TagString: Untagged
@@ -814,13 +983,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99b9abe47e21d024ea34857673f0768a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetCamera: {fileID: 0}
+  targetCamera: {fileID: 330585545}
+  target: {fileID: 953563496}
   comingSoonImage: {fileID: 2800000, guid: 775f70ddb25f32b4a8e5580d22ee0e22, type: 3}
   music: {fileID: 1669691083}
   cutoutShader: {fileID: 4800000, guid: e5fd1197e7b67cf4aa2385af74ad6d56, type: 3}
   cutoutThreshold: 0.2
   silhouetteOpacity: 0.8
-  hitDistance: 1.5
+  hitDistance: 1.6
   panelFraction: 0.72
   imageAspect: 1.7777778
   spawnDistance: 4
@@ -837,17 +1007,17 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.78777575
-      value: 0.20140123
-      inSlope: 0.5331943
-      outSlope: 0.5331943
+      time: 0.88715625
+      value: 0.114822865
+      inSlope: 0.43386936
+      outSlope: 0.43386936
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.1882022
+      inWeight: 0.105387315
       outWeight: 0.31930417
     - serializedVersion: 3
-      time: 0.99749756
-      value: 0.589077
+      time: 0.96380615
+      value: 0.17006683
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -857,19 +1027,21 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  missionNumText: {fileID: 1178978993}
   countdownText: {fileID: 1646963573}
-  countdownStartScale: 1
+  countdownGrowth: 1.3
+  countdownDuration: 1
   fadeInTime: 0.6
   emptyGateTime: 0.8
   dropTime: 0.9
   preCoverWait: 0.5
   comingSoonHold: 1
   riseTime: 0.8
-  zoomTime: 2.8
-  fadeStart: 0.75
-  fadeOutTime: 1.2
-  wordTime: 1.2
-  bonusTime: 1.5
+  zoomTime: 5
+  fadeStart: 0.899
+  fadeOutTime: 2
+  wordTime: 0.7
+  bonusTime: 0.8
   baseCountdown: 3
   extraPerLevel: 0
   images:
@@ -995,7 +1167,7 @@ MonoBehaviour:
     manualHoldSeconds: 0
     poseName: Two_skeletons_sitting_in_boat_20261027024721
   defaultDifficulty: 2
-  wordEveryMin: 5
+  wordEveryMin: 4
   wordEveryMax: 6
   wordEntries:
   - text: Nice!
@@ -1030,14 +1202,14 @@ MonoBehaviour:
     sound: {fileID: 0}
   - text: Champion!
     sound: {fileID: 0}
-  defaultWordSound: {fileID: 0}
+  defaultWordSound: {fileID: 8300000, guid: d1a0da97c3fd2554c90f477114b04165, type: 3}
   bonusImages: []
   bonusEvery: 4
   bonusIsCutout: 1
   dropSfx: {fileID: 8300000, guid: fec522913b3419d49b93d88b2a537602, type: 3}
-  signalSfx: {fileID: 0}
-  countdownSfx: {fileID: 8300000, guid: df5cad94fbc1b274d9d4449e02892564, type: 3}
-  whooshSfx: {fileID: 0}
+  countdownSfx: {fileID: 8300000, guid: 34dadd225f7bc554c8195d97e207591a, type: 3}
+  whooshSfx: {fileID: 8300000, guid: df5cad94fbc1b274d9d4449e02892564, type: 3}
+  arrivalSfx: {fileID: 8300000, guid: eee81aa8b2ae678418bc5f35c85ae785, type: 3}
   sfxVolume: 1
   showAttemptLabel: 1
   autoStart: 1
@@ -1153,6 +1325,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1444486760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1444486756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b02db063329f05418e16b080bad790a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1646963571
 GameObject:
   m_ObjectHideFlags: 0
@@ -1165,7 +1349,7 @@ GameObject:
   - component: {fileID: 1646963574}
   - component: {fileID: 1646963573}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: CountdownText (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1187,7 +1371,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 332.99}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1646963573
@@ -1212,8 +1396,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1224,7 +1408,7 @@ MonoBehaviour:
   m_enableVertexGradient: 1
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 0.5396226, g: 0.5396226, b: 0.5396226, a: 1}
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
     topRight: {r: 1, g: 1, b: 1, a: 1}
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 0.509434, g: 0.46810254, b: 0.46810254, a: 1}
@@ -1237,8 +1421,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 250
-  m_fontSizeBase: 250
+  m_fontSize: 270
+  m_fontSizeBase: 270
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1319,7 +1503,7 @@ AudioSource:
   m_audioClip: {fileID: 8300000, guid: ed986856a4cb77f4e8ac8bf1a17ae4bf, type: 3}
   m_Resource: {fileID: 8300000, guid: ed986856a4cb77f4e8ac8bf1a17ae4bf, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -1521,7 +1705,7 @@ Transform:
   m_GameObject: {fileID: 1864184219}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.2, z: 79}
+  m_LocalPosition: {x: 0, y: 3.2, z: 120.58}
   m_LocalScale: {x: 140.12, y: 83.9, z: 1.799}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1640,6 +1824,7 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 953563496}
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}

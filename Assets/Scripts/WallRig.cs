@@ -10,6 +10,8 @@ public class WallRig : MonoBehaviour
     private const float BackZ = 0f;       // Silüet (arxada, əvvəl 0.02 idi)
 
     private Camera cam;
+    private Transform target;
+
     private Transform root;
     private Transform frontT, silT;
     private MeshRenderer frontR, silR;
@@ -20,9 +22,9 @@ public class WallRig : MonoBehaviour
     public float PanelW => panelW;
     public float PanelH => panelH;
     public float DropStartY => panelH * 1.3f;
-
-    public void Init(Camera c, float hitDistance, float panelFraction, float imageAspect)
+     public void Init(Camera c, Transform _target, float hitDistance, float panelFraction, float imageAspect)
     {
+        target = _target;
         cam = c;
         frameMat = new Material(Shader.Find("Unlit/Color")) { color = Color.white };
         root = new GameObject("HumanTetrisGate").transform;
@@ -119,7 +121,7 @@ public class WallRig : MonoBehaviour
 
     public void SetDistance(float d)
     {
-        Transform c = cam.transform;
+        Transform c = target;
         root.position = c.position + c.forward * d;
         root.rotation = c.rotation;
     }

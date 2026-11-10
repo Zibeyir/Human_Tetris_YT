@@ -9,7 +9,7 @@ public class HumanTetrisHUD : MonoBehaviour
     private TextMeshProUGUI attempt;
     private float wordScale = 1f;
 
-    public void Build(bool showAttempt)
+    public void Build(bool showAttempt, TextMeshProUGUI _attempt)
     {
         var canvasGo = new GameObject("HumanTetrisCanvas", typeof(Canvas), typeof(CanvasScaler));
         var canvas = canvasGo.GetComponent<Canvas>();
@@ -26,9 +26,10 @@ public class HumanTetrisHUD : MonoBehaviour
         fade.color = new Color(0, 0, 0, 0);
 
         // Dövr / silüet / söz məlumatı (sol aşağıda, qaralmanın üstündə)
-        attempt = CreateText(canvasGo.transform, "Attempt",
-            new Vector2(0f, 0f), new Vector2(30f, 20f), new Vector2(1600f, 60f), 40f);
-        attempt.alignment = TextAlignmentOptions.BottomLeft;
+        //attempt = CreateText(canvasGo.transform, "Attempt",
+        //    new Vector2(0f, 0f), new Vector2(30f, 20f), new Vector2(1600f, 60f), 40f);
+        //attempt.alignment = TextAlignmentOptions.BottomLeft;
+        attempt = _attempt;
         attempt.gameObject.SetActive(showAttempt);
 
         // Söz (ortada, ən üstdə)
